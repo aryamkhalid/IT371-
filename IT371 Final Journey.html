@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>IT371 Final Journey</title>
+<meta name="claude:search" content="Study game for IT371 Application Security. A map of six lecture stops (1, 6, 7, 8, 9, 10) with summaries, past-exam questions with year and slide reference, extra questions, case studies and a random mix exam. Simple clean look; progress is saved on the device.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f7f7f5;--fg:#1d1d1b;--mut:#6b6b66;--card:#fff;--bd:#dedcd4;--ac:#2d6a4f;--okb:#e1f1e7;--nob:#fbe3e0;--no:#b3261e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151614;--fg:#ecebe6;--mut:#9a9a92;--card:#1f201e;--bd:#34352f;--ac:#6fcf97;--okb:#1d3226;--nob:#3a1f1c;--no:#f2958e;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#151614;--fg:#ecebe6;--mut:#9a9a92;--card:#1f201e;--bd:#34352f;--ac:#6fcf97;--okb:#1d3226;--nob:#3a1f1c;--no:#f2958e;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:680px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.5rem;margin:0 0 4px}p{margin:.4rem 0}.mut{color:var(--mut);font-size:.9rem}
+button{font:inherit;color:inherit;cursor:pointer}
+.stop{position:relative;display:block;width:100%;text-align:left;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin:0 0 10px;overflow:hidden}
+.stop b{display:block}.stop span{display:block;color:var(--mut);font-size:.9rem}.stop small{color:var(--ac)}
+.stop i{position:absolute;left:0;bottom:0;height:3px;background:var(--ac)}
+.btn{background:none;border:1px solid var(--bd);border-radius:8px;padding:5px 10px}
+.top{display:flex;gap:10px;align-items:center;margin:12px 0}
+.sum{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 14px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}
+.tabs .btn.on,.n.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.nums{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.n{width:34px;height:34px;border-radius:8px;border:1px solid var(--bd);background:var(--card)}
+.n.ok{border-color:var(--ac);background:var(--okb)}.n.no{border-color:var(--no);background:var(--nob)}
+.n.on{color:var(--bg)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.tag{font-size:.78rem;border:1px solid var(--bd);border-radius:99px;padding:1px 9px;color:var(--mut)}
+.ctx{border-left:3px solid var(--ac);padding:2px 10px;margin:0 0 10px;color:var(--mut)}
+.opt{display:block;width:100%;text-align:left;background:none;border:1px solid var(--bd);border-radius:10px;padding:9px 12px;margin:7px 0}
+.opt.ok{background:var(--okb);border-color:var(--ac)}.opt.no{background:var(--nob);border-color:var(--no)}
+.exp{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--okb)}
+.hide{display:none}
+</style>
+<style>
+html:root:root{--bg:#14101c;--fg:#efe8f7;--mut:#a79dbb;--card:#1d1728;--bd:#352b46;--ac:#b493f2;--pk:#f5b8d2;--okb:#15301f;--nob:#3b1a27;--no:#f28ba8;--ok:#82d9a6;color-scheme:dark}
+@media(prefers-color-scheme:light){html:root:root:not([data-theme="dark"]){--bg:#f6f1ff;--fg:#241a3a;--mut:#6f6590;--card:#fff;--bd:#ddd0f5;--ac:#7c4dff;--pk:#d6459a;--okb:#dff6e8;--nob:#fde0e8;--no:#c2185b;--ok:#1a8f55;color-scheme:light}}
+body{background:radial-gradient(circle at 15% 0,rgba(180,147,242,.24),transparent 45%),radial-gradient(circle at 95% 15%,rgba(245,184,210,.18),transparent 40%),var(--bg);background-attachment:fixed;line-height:1.7}
+h1{font-size:1.9rem;background:linear-gradient(90deg,var(--ac),var(--pk));-webkit-background-clip:text;background-clip:text;color:transparent}
+.c1{--k:#f5a3c0}.c6{--k:#c3b0ff}.c7{--k:#f0c987}.c8{--k:#8fe0b0}.c9{--k:#7fd3f5}.c10{--k:#ff9f80}
+.stop{display:flex;align-items:center;gap:14px;width:min(100%,460px);border-inline-start:5px solid var(--k,var(--ac));border-radius:14px;padding:12px 14px;box-shadow:0 6px 22px rgba(0,0,0,.18);transition:transform .2s,box-shadow .2s}
+.stop:nth-child(even){margin-left:auto}
+.stop:hover{transform:translateY(-2px);box-shadow:0 0 22px color-mix(in srgb,var(--k,var(--ac)) 45%,transparent)}
+.stop div{min-width:0}.stop small{color:var(--fg);opacity:.75}.stop i{background:var(--k,var(--ac));height:4px}
+.dot{flex:none;width:46px;height:46px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:800;font-size:1.2rem;background:var(--k,var(--ac));color:#1a1324}
+.stop:last-child{background:linear-gradient(135deg,rgba(180,147,242,.3),rgba(245,184,210,.25));border-inline-start-color:var(--pk)}
+.btn{border-radius:10px;padding:7px 12px}
+.tabs .btn.on,.n.on{background:var(--k,var(--ac));border-color:var(--k,var(--ac));color:#1a1324}
+.nums{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.nums::-webkit-scrollbar{display:none}.n{flex:none}
+.card{border-top:4px solid var(--k,var(--ac));border-radius:16px;padding:16px;box-shadow:0 8px 28px rgba(0,0,0,.18)}
+.tag{background:rgba(180,147,242,.14)}
+.opt{padding:11px 14px;border-radius:12px;transition:transform .15s,border-color .15s}.opt:hover{border-color:var(--k,var(--ac));transform:translateX(2px)}.opt.ok{border-color:var(--ok)}
+.exp{border-inline-start:4px solid var(--ok)}
+</style>
+<style>
+body{background:radial-gradient(circle at 15% 0,rgba(180,147,242,.16),transparent 45%),linear-gradient(rgba(180,147,242,.07) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(180,147,242,.07) 1px,transparent 1px) 0 0/28px 28px,var(--bg);background-attachment:fixed}
+h1,.stop b,.btn,.n,.tag,.dot{font-family:ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace}
+h1{font-size:clamp(22px,6vw,34px);line-height:1.2;letter-spacing:-.5px;background:none;color:var(--fg);-webkit-text-fill-color:var(--fg)}.tg{color:var(--pk)}
+.stop{border:1px solid var(--bd);border-radius:12px}.stop:hover{border-color:var(--k,var(--ac))}
+.dot{width:auto;min-width:64px;padding:0 8px;height:46px;border-radius:8px;font-size:1rem;background:color-mix(in srgb,var(--k,var(--ac)) 16%,var(--bg));color:var(--k,var(--ac));border:1.5px solid var(--k,var(--ac))}
+.done .dot{background:var(--k,var(--ac));color:#1a1324;box-shadow:0 0 14px color-mix(in srgb,var(--k,var(--ac)) 55%,transparent)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1><span class="tg">&lt;</span>IT371 Final Journey <span class="tg">/&gt;</span></h1>
+<p class="mut">Lectures 1, 6, 7, 8, 9, 10 · 292 questions · Exam simulation</p>
+<section id="mapV"><div id="stops" style="margin-top:14px"></div></section>
+<section id="lecV" class="hide">
+ <div class="top"><button class="btn" onclick="map()">← Map</button><strong id="ttl"></strong><span class="mut" id="sc"></span></div>
+ <div class="tabs" id="tabs"></div>
+ <div class="nums" id="nums"></div>
+ <div class="card" id="card"></div>
+</section>
+</div>
+<script>
+const TF=["True","False"];
+const L={
+1:["What is Application Security?","الـAppSec = إجراءات أمنية على طول دورة حياة التطبيق (SDLC). الـPentest يحاكي هجوم (White/Grey/Black box) ومراحله: Recon ← Scanning ← Vulnerability assessment ← Exploitation ← Reporting. الـEthical hacking أشمل من الـPentest. أهم التهديدات: XSS وSQLi وضعف الـauthentication والـsessions."],
+6:["Input Validation & Authentication","Blacklist شبه مستحيل تكتمل، وWhitelist (مثل Regex) هي الأفضل، والتحقق لازم يكون في السيرفر. العوامل: know / have / are. 2FA = فئتين مختلفتين، 2SV = نفس الفئة. الأنواع: Basic/Digest وSSO وCustom. أفضل الممارسات: account lockout، لا تكتب credentials في الكود، تجنب remember me."],
+7:["Authorization & Sessions","الـAuthZ = subject + resource + determining access (ACL أو Role-based). نموذج 3x3: قبل تحميل الواجهة / قبل إرسال الطلب (client للأداء فقط) / قبل منح الوصول (server الأهم). الـTOCTOU تُحل بإنهاء الجلسات. الجلسات: idle وabsolute timeout، وsecure وHttpOnly cookies، وتجديد الـsession ID."],
+8:["Database Security","الـSQLi سببها إن بيانات المستخدم تتفسّر كـcode. تأثيرها على الـCIA. Blended threat = SQLi + persistent XSS. الـxp_cmdshell يوصّل لـrooting. Blind SQLi تشتغل حتى بدون رسائل أخطاء. الحماية: Prepared statements أو Stored procedures مع parameterized، وأقل صلاحيات، وحسابات منفصلة."],
+9:["Browser Security","الـSOP: نفس protocol + host + port. الـXSS (العميل يثق بالسيرفر): Reflected / Stored / DOM، والدفاع: Encode output أولاً ثم Sanitize وHttpOnly. الـCSRF (السيرفر يثق بالعميل) يحتاج جلسة مفتوحة، والدفاع: Shared secret أو Double-submitted cookies أو Re-authentication، وPOST والـReferer ما يكفون."],
+10:["Operating System Security","الخطوات: Planning ← تأمين الـOS (patch، حذف الخدمات، users/groups، resource controls، security controls، test) ← Applications ← Maintenance مستمرة. ASD Essential Eight. الـVirtualization: hypervisor وhost وguest ومخاطرها. Linux (ملفات نصية + DAC) مقابل Windows (Registry + ACL)."]
+};
+/* [lecture, section (p past / m mine / c case), question, options, answer index, slide, exam label, Arabic explanation, case text] */
+const Q=[
+[1,"p","In AppSec, security activities should start from the testing phase of the SDLC.",TF,1,"5","ميد 1447 ت2","خطأ: تبدأ من بداية الـSDLC (Secure SDLC)."],
+[1,"p","Relying heavily on automation is a good practice in penetration testing.",TF,1,"22","ميد 1447 ت2","من الأخطاء الشائعة في الـpentest."],
+[1,"p","Key logging is an example of an ____.",["Attack agent","Attack surface","Attack vector","Attack risk"],2,"9","ميد 1447 ت2","الـAttack vector = الأساليب المستخدمة لاستغلال الـattack surface."],
+[1,"p","A login page says “The username you entered is wrong”. Which weakness is this?",["Lack of account lockout","Password reset flaw","Weak passwords","User enumeration"],3,"28","كويز 2021","يكشف للمهاجم أي اسم مستخدم صحيح."],
+[1,"m","What is the correct order of the pentest phases?",["Recon → Scanning → Vulnerability assessment → Exploitation → Reporting","Scanning → Recon → Exploitation → Reporting","Exploitation → Recon → Scanning → Reporting","Reporting → Recon → Exploitation → Scanning"],0,"11","","الترتيب حسب سلايد Penetration Test Phases."],
+[1,"c","Which testing type is Sara performing?",["White-box","Black-box","Grey-box"],1,"18","","ما عندها أي معرفة بالنظام = Black-box.","Sara is given only the URL of a web app (no code, no credentials) and simulates an outside attacker."],
+[1,"c","Why does the firewall not stop this?",["Firewalls block all web traffic","Web traffic is allowed through and the flaw is inside the application","The attack uses a different protocol","Firewalls only stop insiders"],1,"34–35","","الطلبات تمر عبر http/https والـfirewall ما يحمي كود التطبيق.","A manager says: “We have a firewall, so our web app is safe.” Attackers send malicious input over normal HTTP/HTTPS."],
+[6,"p","A site accepts only .doc uploads, so developers list invalid extensions (pdf, jpg, exe…) and block them. Which validation type?",["Blacklist","Whitelist"],0,"4","ميد 1447 ت2","تعداد الممنوع = Blacklist."],
+[6,"p","A user logs in with a password, then answers a security question. Which type?",["1FA","2FA","3FA","2SV"],3,"31","ميد 1447 ت2","عاملان من نفس الفئة (know) = 2SV وليس 2FA."],
+[6,"p","Which password attack needs no technical skills?",["Brute force","Dictionary","Pre-computed dictionary","Rubber hose"],3,"45","ميد 1447 ت2","الـRubber hose = إكراه جسدي."],
+[6,"p","Using rainbow tables to crack passwords is a ____ attack.",["Dictionary","Brute-force","Pre-computed dictionary","Rubber hose"],2,"45","ميد 1445 ت2","الـRainbow table = pre-computed dictionary."],
+[6,"m","What is the main drawback of SSO?",["Users remember more passwords","Single point of failure","It cannot use third-party apps","It needs biometrics"],1,"39","","لو انكشف حساب واحد تنكشف كل المواقع المرتبطة."],
+[6,"c","Which secure-authentication practice is violated?",["Allow account lockout","Don’t hard-code credentials","Avoid remember me","Secure the transmission"],1,"55","","الـcredentials تُستخرج بسهولة؛ استخدم مفاتيح أو ملف إعدادات محمي.","A developer writes the database password directly inside the source code."],
+[6,"c","Which mechanism is this?",["Basic access authentication","Digest access authentication","Intranet SSO","Custom authentication"],2,"35","","دخول واحد يعطي وصول لعدة أنظمة = SSO.","Employees sign in once to the intranet, then open email, HR and payroll without logging in again."],
+[7,"p","Which statement does NOT apply to permission-based authorization?",["Permissions are defined per user","Fine-grained","Easier to administer","Exceptions are easy"],2,"12","كويز 1447 ت2","مرنة لكن تحتاج إدارة أكثر (الـRole-based هي الأسهل إدارة)."],
+[7,"p","Server-side permission checks should be made as close as possible to the time ____ to avoid TOCTOU.",["the user logs in","an action is to be taken","an action is taken","the user logs out"],1,"32","كويز 1447 ت2","قلّل الفاصل بين التحقق والتنفيذ."],
+[7,"p","The session expires exactly one hour after login even if the user is still active. This is ____.",["Idle timeout","Limiting concurrency","Absolute timeout","Mandating secure cookies"],2,"51","فاينل 1446 ت2","Absolute = مدة ثابتة، وIdle = عدم نشاط."],
+[7,"p","An attacker pastes the URL of a student’s transcript into his browser. Which attack?",["Session hijacking","Session fixation","Forceful browsing","Parameter tampering"],2,"37","فاينل 2021","وصول مباشر للرابط بدون تحقق من الصلاحية."],
+[7,"m","Which database-layer technique helps enforce authorization?",["Stored procedures","IP blacklisting","URL authorization","Link filtering"],0,"22","","نلغي الصلاحيات المباشرة على الجداول ونستخدم stored procedures."],
+[7,"c","What was missing?",["More client-side checks","Server-side authorization before granting final access","Link filtering","A longer URL"],1,"31–32","","الـclient-side للأداء فقط، والسيرفر هو خط الدفاع الأخير.","A seat-booking page greys out reserved seats using JavaScript only. An attacker intercepts the request and changes the seat number."],
+[7,"c","Which problem is this, and what helps?",["TOCTOU: idle/absolute session timeouts","CSRF: nonce","SQLi: prepared statements","XSS: encoding"],0,"34–35","","فاصل طويل بين التحقق والاستخدام؛ الحل إنهاء الجلسات تلقائياً.","Ali signs in to his bank, leaves the PC unlocked, and a colleague transfers money 30 minutes later."],
+[8,"p","DROP TABLE Suppliers through SQL injection violates which security property?",["Confidentiality","Integrity","Availability","Authorization"],2,"14–15","فاينل 2021","حذف الجدول = Availability."],
+[8,"p","'; SELECT * FROM AdoptionInfo; -- violates which CIA property?",["Confidentiality","Integrity","Availability"],0,"15","كويز 1447 ت2","قراءة بيانات = Confidentiality، والبيانات المسروقة ما ترجع."],
+[8,"p","Attackers can still perform SQL injection even if detailed errors are not displayed.",TF,0,"24","كويز 1447 ت2","هذا الـBlind SQL injection."],
+[8,"p","Which option is the most secure?",["real_escape_string, then query","Put $_GET directly in the query","Put $_POST directly in the query","Prepared statement with bind_param"],3,"27–28","فاينل 2021","الـprepared statements تفصل الكود عن البيانات."],
+[8,"m","What does “--” do in a SQL injection payload?",["Starts a new query","Comments out the rest of the query","Deletes the table","Encrypts the input"],1,"11","","عامل تعليق: كل شيء بعده يُتجاهل."],
+[8,"c","What is this attack called?",["Blind SQL injection","Blended threat attack","Forceful browsing","CSRF"],1,"19–20","","SQLi (integrity) + persistent XSS.","An attacker uses SQL injection to insert \u003cscript\u003e tags into database records. Later, visitors’ browsers run the script."],
+[8,"c","What is this called?",["Server rooting (owning the server)","Server isolation","Server hardening","Session fixation"],0,"16–17","","أخطر payload: وصول command-line بصلاحيات إدارية.","An attacker gets a command-line shell on the database server by running xp_cmdshell."],
+[9,"p","An attacker posts a product review containing a script that steals other users’ session IDs. Which XSS type?",["Local XSS","Persistent XSS","CSRF","Non-persistent XSS"],1,"24–25","فاينل 2021","مخزّن في الموقع ويظهر لكل زائر."],
+[9,"p","HTTPS is effective in preventing XSS attacks.",TF,1,"28","فاينل 2021","الـHTTPS ما يحل المشكلة؛ الحل Encode output."],
+[9,"p","Which is one of the best defenses against CSRF?",["Relying on POST","Checking the Referer header","Shared secrets"],2,"36–38","فاينل 1446 ت2","POST وReferer مو كافيين."],
+[9,"p","A script from otherdomain.com loaded on example.com tries to modify the content of https://bank.com/dashboard. What does the SOP do?",["Allow","Prevent","No effect"],1,"12","فاينل 1446 ت2","الـorigin مختلف = Prevent."],
+[9,"m","XSS exploits the trust that ____ has in data sent from ____.",["a client … the web server","a web server … the client","a database … the app","a user … the browser"],0,"33","","الـCSRF عكسها: السيرفر يثق بالعميل."],
+[9,"c","Which attack is this?",["Reflected XSS","Stored XSS","CSRF","SQL injection"],2,"34–35","","طلب مزوّر باستخدام جلسة الضحية المفتوحة.","A user visits a malicious page with a hidden image that sends a transfer request to the bank where they are logged in."],
+[9,"c","Which XSS type is this?",["Stored","Reflected (non-persistent)","DOM-based","CSRF"],1,"21–22","","يرجع مباشرة بدون تخزين ويحتاج social engineering.","An attacker emails a link with a script in the search parameter. When clicked, the script runs immediately and nothing is stored."],
+[10,"p","Which term describes software, firmware or hardware that creates and runs virtual machines?",["OS hardening","Full virtualization","Hypervisor","Virtualization"],2,"23","فاينل 1446 ت2","الـHypervisor أو VMM."],
+[10,"p","In which operating system is application and service configuration centralized in the Registry?",["Linux","Windows"],1,"28","فاينل 2021","Linux يستخدم ملفات نصية."],
+[10,"p","Security maintenance is a one-time process.",TF,1,"19–20","فاينل 2021","خطأ: عملية مستمرة."],
+[10,"p","Installing anti-virus and IDS belongs to which hardening step?",["Install setup and patch","Install and configure additional security controls","Remove unnecessary services","Configure resource controls"],1,"11","فاينل 1446 ت2","هذي من الـadditional security controls."],
+[10,"m","Which is part of the ASD Essential Eight?",["Regular backups","Disabling logging","Allowing all Office macros","Sharing admin accounts"],0,"7","","من الثمانية: Application control، Patch apps/OS، Macro settings، App hardening، Restrict admin، MFA، Backups."],
+[10,"c","What should have been done?",["Build on a protected network and fully harden before deployment","Patch after deployment","Disable security controls","Skip planning"],0,"8, 12","","ممكن ينخترق النظام أثناء التثبيت قبل الـpatches.","A new server is installed on the production network and is compromised before the latest patches are applied."],
+[10,"c","Which guideline is violated?",["Restrict and protect administrator access","Enable all unused services","Install from any online source","Disconnect unused hardware"],0,"25","","لازم تقييد وصول الـadmin للـvirtualization.","A hypervisor admin gives every user admin access to the virtualization solution."],
+[1,"p","Ethical hacking is one of the features of penetration testing.",TF,1,"21","كويز 2021","العكس: الـPentest جزء من الـEthical hacking."],
+[1,"p","You can delay security testing until the end of the SDLC.",TF,1,"5","كويز 2021","كل ما تأخر اكتشاف الثغرة زادت تكلفتها."],
+[1,"p","Which attack injects client-side scripts into pages viewed by other users?",["SQL injection","Secure session vulnerabilities","Insecure transmission","Cross-site scripting (XSS)"],3,"26","كويز 1446 ت1","الـXSS تشتغل في جهة العميل."],
+[6,"p","A user enters a password, an authenticator-app code, and scans a fingerprint. Which type?",["2FA","3FA","2SV","1FA"],1,"31","ميد 1447 ت2","ثلاث فئات: know + have + are = 3FA."],
+[6,"p","Query selects the stored password, then the app checks $result['password'] == hash($userPassword). Where is the comparison?",["App, plaintext","Database, plaintext","App, hashed","Database, hashed"],2,"42","ميد 1445 ت2","المقارنة في كود التطبيق وبـhash."],
+[6,"p","A user must not reuse previously used passwords. Which best practice?",["Minimum length","Minimum complexity","Password uniqueness","Password cannot equal username"],2,"47","ميد 1445 ت2","Require password uniqueness."],
+[6,"p","It is better to avoid account lockout for administrators.",TF,0,"54","ميد 2021","ممكن يسبب DoS لحسابات الـadmin."],
+[6,"p","Digest access authentication uses MD5 hashing, which makes it very secure.",TF,1,"34","ميد 2021","فيها ضعف وعرضة لـMan-in-the-middle ولا يُنصح بها."],
+[7,"p","The URL .../archives?article=0029385923 encodes the target resource using ____.",["URL parameters","Path components","Session state","Cookies"],0,"9","فاينل 1446 ت2","القيمة بعد ? = URL parameter."],
+[7,"p","A user cannot become an admin, and an admin cannot become a user. Which practice?",["Failing closed","Separation of duties","Unique accounts","Zero trust"],1,"36","فاينل 1446 ت2","فصل المهام."],
+[7,"p","HTTP header metadata generated by the web client can be trusted for authorization.",TF,1,"38","كويز 1447 ت2","العميل يتحكم فيه؛ الاستثناء الوحيد كوكي الـsession ID."],
+[7,"p","In role-based authorization, it is easier to make exceptions compared to ACLs.",TF,1,"12–13","فاينل 2021","الـRole-based أقل مرونة وتحتاج role جديد للاستثناء."],
+[7,"p","An attacker generated the next 1000 session IDs and waited for a user to get one of them. Which attack?",["Forceful browsing","Session fixation","Parameter tampering","Predictability"],3,"48","فاينل 2021","الـsession IDs لازم تكون عشوائية."],
+[7,"p","In the LMS, faculty links are not shown to students. Which 3x3 factor?",["Before requests are submitted","Before loading the interface","Before granting final access"],1,"28","فاينل 2021","Link filtering قبل تحميل الواجهة."],
+[8,"p","UPDATE TABLE Faculty SET Salary = 50000 via SQLi violates which property?",["Confidentiality","Integrity","Availability","Authorization"],1,"14","فاينل 2021","تعديل بيانات = Integrity."],
+[8,"p","To secure the database, use a single account and give all users the same permissions.",TF,1,"31–35","فاينل 2021","الأفضل حسابات منفصلة وأقل صلاحيات."],
+[8,"p","A stored procedure that uses EXECUTE with concatenated input is vulnerable to SQL injection.",TF,0,"30","فاينل 2021","لازم parameterized queries داخل الـstored procedure."],
+[8,"p","If the database returns generic errors, attackers cannot find table and column names.",TF,1,"24","فاينل 2021","Blind SQLi تشتغل بدون أخطاء."],
+[8,"p","UserId: 105 OR 1=1. What is the effect?",["Row of user 105 only","Syntax error","All rows of Users","Nothing"],2,"12","كويز 2021","الشرط 1=1 دايم صحيح."],
+[9,"p","Persistent XSS does not require social engineering.",TF,0,"24","فاينل 2021","تصيب كل من يتصفح الصفحة."],
+[9,"p","HttpOnly hides cookies from client-side scripts.",TF,0,"31","فاينل 2021","لكنه لا يكفي وحده ضد XSS."],
+[9,"p","A script on https://ksu.edu.sa can read https://fac.ksu.edu.sa.",TF,1,"8–9","كويز 2021","الـhost مختلف = origin مختلف."],
+[9,"p","Which is a BETTER defense against XSS?",["HTTPS","Sanitizing input","HttpOnly","Encoding output"],3,"28–30","كويز 2021","Encoding هو الأفضل، وSanitizing ثانوي."],
+[9,"p","CSRF requires an authenticated session, whereas XSS does not.",TF,0,"34","كويز 2021","CSRF تعتمد على جلسة الضحية."],
+[9,"p","In DOM-based XSS, server-side code embeds the attacker’s script in the response.",TF,1,"26","كويز 2021","في DOM-based كود الـclient هو اللي ينفذها."],
+[10,"p","The main goal of the planning step is to ____.",["Maximize security and costs","Maximize security, minimize usability","Maximize usability, minimize costs","Maximize security, minimize costs"],3,"9","فاينل 2021","Aim: maximize security while minimizing costs."],
+[10,"p","To secure a hypervisor, you should ____.",["Enable all unused services","Configure automatic updates","Install from any online source","Give all users admin"],1,"26","فاينل 2021","تحديث تلقائي وحذف الخدمات غير المستخدمة."],
+[10,"p","A system can be compromised during installation before the latest patches are installed.",TF,0,"8","فاينل 2021","لذلك نبني النظام على شبكة محمية."],
+[10,"p","Linux uses discretionary access control for all file system resources.",TF,0,"29","فاينل 2021","Owner/group/others مع read/write/execute."],
+[1,"p","A method to exploit insufficient input validation within a server application is ____.",["Persistent cookies","Session poisoning","Session fixation","Session replay"],1,"29","ميد 1447 ت2","Session poisoning."],
+[1,"p","Penetration tests help determine the feasibility of a set of attack vectors.",TF,0,"10","كويز 2021","من فوائد الـpentest."],
+[1,"p","An ethical hacker specializes only in penetration testing.",TF,1,"19","كويز 2021","الـEthical hacker أوسع من الـpentest."],
+[1,"p","Applications can unintentionally leak information about their configuration.",TF,0,"32","كويز 2021","مثل رسائل الأخطاء التفصيلية."],
+[1,"m","Which threat gives an attacker access to more resources than intended?",["Privilege escalation","Session replay","Phishing","Spoofing"],0,"31","","رفع الصلاحيات."],
+[1,"m","The attack surface is ____.",["All points where an unauthorized user may try to enter or extract data","The attacker’s tools","The firewall rules","The database size"],0,"9","","كل نقطة دخول محتملة."],
+[1,"c","Which attack is this?",["XSS","SQL injection","CSRF","Session fixation"],0,"26","","إدخال يرجع بدون encoding ويشتغل كـscript.","A search box shows the visitor’s input back on the page without encoding, and a script typed into it runs in the browser."],
+[6,"p","Regular expression is a ____ validation.",["Whitelist","Blacklist","Both","None"],0,"11","فاينل 1446 ت2","الـRegex تحدد النمط المسموح."],
+[6,"p","Blacklist validation is almost never successful.",TF,0,"4","فاينل 1446 ت2","لأن قائمة الممنوع ما تكتمل."],
+[6,"p","Listing and matching only what should be allowed is blacklist validation.",TF,1,"3","فاينل 1446 ت2","هذي Whitelist."],
+[6,"p","Radio buttons are enough to restrict input, so server-side validation is not needed.",TF,1,"10","ميد 2021","العميل يتلاعب فيه؛ لازم تحقق في السيرفر."],
+[6,"p","There is no need to validate data you retrieve from your own database.",TF,1,"14","ميد 2021","كل بيانات خارج الكود untrusted."],
+[6,"p","Without authentication, we can’t perform authorization.",TF,0,"26","ميد 2021","لازم نعرف مين هو أول."],
+[6,"m","Which is a downside of biometrics (something you are)?",["Sensors are expensive and need regular maintenance","They can be forgotten","They are easily shared","They need no hardware"],0,"30","","مكلفة وتحتاج صيانة."],
+[6,"c","Which validation approach is this?",["Whitelist","Blacklist"],0,"7","","تعداد المسموح فقط.","Admin login accepts requests only from a fixed list of approved IP addresses."],
+[7,"p","In authorization, a subject can be anything that has an identity.",TF,0,"8","فاينل 1446 ت2","مستخدم أو process أو device."],
+[7,"p","The system does not allow more than one active session for the same user. Which practice?",["Limiting concurrency","Idle timeout","Secure cookies","Logout"],0,"51","فاينل 1446 ت2","Limit concurrent sessions."],
+[7,"p","If the user doesn’t use the system for a long time, the session ends automatically.",["Idle timeout","Absolute timeout","Limiting concurrency","Regenerate ID"],0,"51","فاينل 1446 ت2","Idle = عدم نشاط."],
+[7,"p","Even when the user is logged in, the system does not assume they can access everything. Which practice?",["Mistrusting everybody (zero trust)","Failing closed","Unique accounts","Separation of duties"],0,"36","فاينل 1446 ت2","تحقق عند كل طلب."],
+[7,"p","Using an off-the-shelf authorization system instead of building from scratch.",["Minimize custom authorization code","Unique accounts","Failing closed","Defining strong policies"],0,"36","فاينل 1446 ت2","الكود المخصص مصدر أخطاء."],
+[7,"p","A web application server must run within some context in the OS to reduce damage.",TF,0,"19","كويز 1447 ت2","أقل صلاحيات للـserver."],
+[7,"p","Web application security focuses only on the vertical direction of authorization layers.",TF,1,"18","فاينل 2021","فيه أفقي وعمودي."],
+[8,"p","The root cause of SQL injection is that ____.",["Users can type in form fields","DB engines treat user input as code","Errors are displayed","Tables are not encrypted"],1,"25","فاينل 2021","المدخلات تتفسّر كـcode."],
+[8,"p","Which feature can give an attacker a command-line shell on the database server?",["xp_cmdshell","SELECT *","UNION","LIKE"],0,"17","فاينل 2021","xp_cmdshell."],
+[8,"p","A blended threat attack combines SQLi (integrity) with persistent XSS.",TF,0,"19","كويز 1447 ت2","صح."],
+[8,"p","Ad-hoc queries are vulnerable to SQLi that may affect more than one aspect of the CIA.",TF,0,"12","فاينل 2021","ممكن يأثر على أكثر من عنصر."],
+[8,"m","Which technique helps limit damage if SQLi succeeds?",["Least-privilege database accounts","Showing detailed errors","One admin account","Disabling logs"],0,"31–35","","أقل صلاحيات تقلل الضرر."],
+[9,"p","A script on example.com sends a request to example.com/profile/update and modifies the page. SOP?",["Allow","Prevent","No effect"],0,"12–13","فاينل 1446 ت2","نفس الـorigin."],
+[9,"p","A cross-origin script reads an HttpOnly cookie of bank.com with document.cookie. Result?",["Allow","Prevent","No effect"],1,"31","فاينل 1446 ت2","HttpOnly يمنع القراءة."],
+[9,"p","Using POST requests alone is enough to stop CSRF.",TF,1,"36","كويز 2021","POST أصعب وما يكفي."],
+[9,"m","Which cookie flag blocks JavaScript from reading the cookie?",["HttpOnly","Secure","SameSite","Path"],0,"31","","HttpOnly."],
+[10,"p","Provides support for multiple distinct OSs and applications on one physical system.",["Virtualization","OS hardening","OS security","Hypervisor"],0,"21","فاينل 1446 ت2","Virtualization."],
+[10,"p","Protection of information stored and processed while using a computer system.",["OS security","OS hardening","Virtualization","Hypervisor"],0,"2","فاينل 1446 ت2","OS security."],
+[10,"p","Adding extra security measures to your OS to strengthen it against attacks.",["OS hardening","Virtualization","Hypervisor","Full virtualization"],0,"4","فاينل 1446 ت2","OS hardening."],
+[10,"p","Allows multiple full OS instances to execute on virtual hardware.",["Full virtualization","Hypervisor","OS hardening","OS security"],0,"23","فاينل 1446 ت2","Full virtualization."],
+[10,"p","Only allow trusted, approved software to run. Which top measure?",["Whitelist approved applications","Patch third-party apps","Restrict admin privileges","Defense in depth"],0,"7","فاينل 1446 ت2","Application whitelisting."],
+[10,"m","Which step comes first when securing a system?",["Planning","Maintenance","Testing","Monitoring"],0,"9","","Security planning."],
+[1,"p","AppSec measures are taken at which stage of an application’s lifecycle?",["Only at deployment","Only during development","Throughout the lifecycle","Only at maintenance"],2,"4–5","كويز 1445 ت2","طول دورة الحياة."],
+[1,"p","Which test involves a tester with no knowledge of the system being attacked?",["White box","Black box","Grey box","Red box"],1,"18","كويز 1445 ت2","Black box."],
+[1,"p","Penetration testing is only one aspect of ethical hacking.",TF,0,"21","كويز 1445 ت2","صح."],
+[1,"p","Which is NOT a benefit of penetration testing?",["Identifying vulnerabilities before attackers","Helping meet compliance","Enhancing incident response","Guaranteeing no future attacks"],3,"10","كويز 1446 ت1","ما في ضمان 100%."],
+[1,"p","Ethical hackers use the same tools as malicious hackers but with authorization.",TF,0,"20","كويز 1446 ت1","صح."],
+[6,"p","The query SELECT users.password = %s AS passwordOk … is run in the database. Where is the comparison logic?",["App, plaintext","Database, plaintext","App, hashed","Database, hashed"],1,"42","فاينل 1446 ت2","المقارنة داخل الـSQL وبنص صريح."],
+[6,"p","The system lets users log in with Microsoft accounts instead of creating separate credentials.",["SSO","Basic access","Custom authentication","Digest access"],0,"35","فاينل 1446 ت2","SSO."],
+[6,"p","A form of authentication that uses Base64 encoding.",["Basic access authentication","Digest access authentication","SSO","Custom authentication"],0,"34","فاينل 1446 ت2","Basic access."],
+[6,"p","SSO reduces the credentials users must remember but provides a single point of failure.",TF,0,"39","فاينل 2021","صح."],
+[6,"p","Biometrics such as fingerprints are a very common authentication mechanism in web applications.",TF,1,"30","فاينل 2021","مكلفة ومو شائعة في الويب."],
+[7,"p","If an error occurs, the website responds securely following proper procedures.",["Failing closed","Failing open","Unique accounts","Defining strong policies"],0,"36","فاينل 1446 ت2","Failing closed."],
+[7,"p","Accounts must not be shared; each individual has their own login.",["Unique accounts","Separation of duties","Failing closed","Zero trust"],0,"36","فاينل 1446 ت2","Unique accounts."],
+[7,"p","An organization enforces clear, well-defined access rules for each user role.",["Defining strong policies","Failing closed","Unique accounts","Zero trust"],0,"36","فاينل 1446 ت2","Defining strong policies."],
+[7,"p","The website forces all requests to be made over HTTPS.",["Mandating secure cookies","Idle timeout","Absolute timeout","Limiting concurrency"],0,"51","فاينل 1446 ت2","Secure cookies."],
+[7,"p","Session state is used to track a user’s information across a session.",TF,0,"44","فاينل 2021","صح."],
+[8,"p","SQL injection affects only one of the CIA triad.",TF,1,"12","فاينل 1446 ت2","ممكن تأثر على أكثر من عنصر."],
+[8,"p","INSERT INTO Users VALUES (...) through SQLi violates which property?",["Confidentiality","Integrity","Availability"],1,"14","فاينل 1446 ت2","إضافة بيانات = Integrity."],
+[8,"p","SELECT * FROM CreditCards through SQLi violates which property?",["Confidentiality","Integrity","Availability"],0,"15","فاينل 1446 ت2","البيانات المسروقة ما تُسترجع."],
+[8,"p","SQL injection can only be used to launch DoS attacks.",TF,1,"12","فاينل 2021","خطأ."],
+[8,"p","SQL has become the de facto standard for relational databases.",TF,0,"3","فاينل 2021","صح."],
+[9,"p","The search page renders the typed text in bold. Does the site use XSS protection?",TF,1,"28","فاينل 1446 ت2","الـHTML اشتغل = ما فيه encoding."],
+[9,"p","An attacker sends an image link; the hidden script sends a request to a trusted site where the user is logged in. Which type?",["Persistent XSS","DOM-based XSS","Non-persistent XSS","CSRF"],3,"34–35","فاينل 1446 ت2","CSRF وتحتاج session ID."],
+[9,"p","An attacker emails a link with a malicious script that runs immediately when clicked. Which type?",["Persistent XSS","DOM-based XSS","Non-persistent XSS","CSRF"],2,"21–22","فاينل 1446 ت2","Reflected = non-persistent."],
+[9,"p","CSRF takes advantage of the user’s trust in a specific website.",TF,1,"33","فاينل 2021","العكس: السيرفر يثق بالعميل."],
+[9,"p","The attacker can use GET or POST to launch an XSS attack.",TF,0,"22","فاينل 2021","صح."],
+[9,"p","XSS defenses include ____.",["Encoding output","Sanitizing input","Reduced markup language","All of the above"],3,"28–30","فاينل 2021","الكل."],
+[9,"p","____ happens when the web application immediately echoes back the user’s input.",["Local XSS","Reflected XSS","DOM XSS","None"],1,"21","فاينل 2021","Reflected."],
+[9,"p","Stored procedures are a database defense, while Stored XSS is a browser defense.",TF,1,"27–30","فاينل 2021","Stored XSS هجوم مو دفاع."],
+[10,"p","The hypervisor creates and controls the guests; however, it can’t monitor them.",TF,1,"23","فاينل 2021","يقدر يراقبها."],
+[10,"p","An attacker may target images and snapshots in a virtualized environment.",TF,0,"24","فاينل 2021","صح."],
+[10,"p","Securing a guest OS is simpler than securing its host OS.",TF,1,"26","فاينل 2021","الاثنين لازم يتأمنون."],
+[10,"p","Patch management can be done easily in Windows using tools such as the registry.",TF,1,"27","فاينل 2021","الـRegistry للـconfiguration مو للـpatches."],
+[10,"p","Linux application and service configuration is implemented using ____.",["Separate text files","The Registry","A GUI only","Active Directory"],0,"28","فاينل 1446 ت2","ملفات نصية."],
+[10,"p","In Windows, users, groups and permissions are implemented with ____.",["DAC + ACLs","DAC only","MAC only","Text files"],0,"29","فاينل 1446 ت2","DAC + ACL."],
+[10,"p","Remove unnecessary services and applications to limit available software and risks.",["Remove unnecessary services","Configure resource controls","Test the base OS","Install additional controls"],0,"11–17","فاينل 1446 ت2","تقليل الـattack surface."],
+[10,"p","Implement multiple layers of security so that if one fails, others still protect.",["Defense in depth","Whitelisting","Restrict admin","Patch apps"],0,"7","فاينل 1446 ت2","Defense in depth."],
+[10,"p","Limit administrative access only to users who absolutely need it.",["Restrict admin privileges","Whitelist applications","Defense in depth","Patch third-party apps"],0,"7","فاينل 1446 ت2","Restrict admin privileges."],
+[10,"p","Monitoring logs, regular backups and regularly testing security are all part of ____.",["System security planning","Security maintenance","Security testing","None"],1,"19–20","فاينل 2021","Security maintenance."],
+[1,"p","A system doesn’t stop someone who tries and fails to log in many times. Which weakness?",["Lack of account lockout","User enumeration","Session fixation","Session poisoning"],0,"28","كويز 1445 ت2","لا يوجد lockout."],
+[1,"p","This attack allows a hacker to use a legitimate user’s online session to gain unauthorized access.",["Session fixation","Cross-site scripting","User enumeration","Privilege escalation"],0,"29","كويز 1445 ت2","Session fixation."],
+[1,"p","Harmful scripts are put into websites that people trust and run on the client side. Which problem?",["Cross-site scripting (XSS)","SQL injection","User enumeration","Account lockout"],0,"26","كويز 1445 ت2","XSS."],
+[1,"p","Application security is only considered in the final stages of the SDLC.",TF,1,"5","كويز 2021","طول الدورة."],
+[1,"p","Applications can punch holes through the firewall because their traffic is allowed.",TF,0,"34–35","كويز 2021","الـfirewall ما يحمي كود التطبيق."],
+[6,"p","Which is the best SQLi-safe approach for dynamic queries?",["Stored procedures with parameterized queries","Stored procedures with EXECUTE concatenation","Ad-hoc queries","Blacklist filtering"],0,"30","كويز 2021","parameterized."],
+[6,"p","Web-application sessions are needed because HTTP is stateless.",TF,0,"41","فاينل 2021","نحتاج session لتتبع المستخدم."],
+[6,"p","A web app uses a PIN to authenticate the user. Which factor?",["Something you know","Something you have","Something you are","Somewhere you are"],0,"28","","PIN = know."],
+[6,"c","Which factor is this?",["Something you know","Something you have","Something you are"],1,"29","","البطاقة = have.","Employees open the server room by tapping a smart card on the reader."],
+[6,"c","Which factor is this?",["Something you know","Something you have","Something you are"],2,"30","","البصمة = are.","A phone unlocks the banking app using the user’s fingerprint."],
+[7,"p","Enforcing absolute session timeouts terminates the session after being idle.",TF,1,"51","كويز 2021","هذا الـIdle timeout."],
+[7,"p","Role-based authorization is fine-grained.",TF,1,"12–13","كويز 2021","الـACL هي الأدق."],
+[7,"p","The TOCTOU interval is the time between checking and using the permission.",TF,0,"34","كويز 2021","صح."],
+[7,"p","The target resource link /archives/0029385923 encodes the resource using ____.",["URL parameters","Path components","Session state","Cookies"],1,"9","كويز 1447 ت2","الجزء داخل المسار = Path component."],
+[7,"p","Disabling the submit button when a field has an improper value is a check made ____.",["Before loading the interface","Before requests are submitted","Before final access is granted","After the logout"],1,"30","كويز 1447 ت2","client-side للأداء فقط."],
+[7,"p","Stored procedures are an authorization technique at which layer?",["Web browser","Web server","Application server","Database server"],3,"22","كويز 1447 ت2","طبقة الـDB."],
+[7,"p","Application compartmentalization is an authorization technique at which layer?",["Web browser","Web server","Application server","Database server"],2,"21","كويز 1447 ت2","طبقة الـapplication."],
+[7,"m","Which session cookie flag stops the cookie from being sent over HTTP?",["Secure","HttpOnly","Path","Domain"],0,"51","","Secure cookies."],
+[8,"p","A blind SQLi attack uses \u003cscript\u003e tags.",TF,1,"24","كويز 1447 ت2","Blind = أسئلة yes/no بدون أخطاء."],
+[8,"p","An attacker can disable xp_cmdshell by sending a statement from the input.",TF,1,"18","كويز 1447 ت2","الأخطر إعادة تفعيله."],
+[8,"p","Generic error messages help hide database structure.",TF,0,"24","","صح."],
+[8,"m","Which defense separates SQL code from data?",["Prepared statements","Blacklisting","Hiding errors","Encrypting the database"],0,"27–28","","Prepared statements."],
+[9,"p","Making CSRF easier to write than XSS makes it easier to fix.",TF,1,"33–34","كويز 2021","CSRF أصعب في العلاج."],
+[9,"p","An attacker needs to trick the victim into clicking a URL containing a script. Which XSS?",["Reflected","Stored","DOM","None"],0,"22","كويز 2021","Reflected."],
+[9,"p","In which XSS type is the script stored on the target server?",["Reflected","Persistent","DOM","CSRF"],1,"24","","Persistent."],
+[9,"c","Which SOP result?",["Allow","Prevent","No effect"],1,"12","","الـorigin مختلف (الـpath ما يهم).","A script from siteA.com tries to modify the DOM of a page served from siteC.com."],
+[10,"p","Hardening Linux vs Windows: which uses DAC for users and permissions?",["Linux","Windows","Both","Neither"],2,"29","","كلاهما يعتمد DAC."],
+[10,"p","Installing the latest patches is part of which hardening step?",["Install setup and patch","Configure resource controls","Remove services","Test the OS"],0,"11–17","فاينل 1446 ت2","Install and patch."],
+[10,"c","Which hardening step?",["Configure users, groups and permissions","Test the security of the base OS","Remove unnecessary services","Install IDS"],0,"11–17","","مستويات الوصول حسب الدور.","Access levels vary among users depending on their roles."],
+[1,"c","Which testing type is this?",["White-box","Black-box","Grey-box"],0,"18","","معرفة كاملة = White-box.","A tester is given the source code, architecture diagrams and test accounts before the test."],
+[1,"c","Which testing type is this?",["White-box","Black-box","Grey-box"],2,"18","","معرفة جزئية = Grey-box.","A tester receives only a normal user account and no source code."],
+[1,"c","Which activity helps most?",["Penetration testing","Code formatting","Backups","Load balancing"],0,"10","","الـpentest يكشف ثغرات صغيرة تُستغل بالترتيب.","A company wants to know whether a chain of small vulnerabilities can be exploited together."],
+[1,"c","Which pentest phase is this?",["Reconnaissance","Scanning","Exploitation","Reporting"],2,"11","","Exploitation.","A tester launches simulated attacks on discovered weaknesses to prove they can be exploited."],
+[1,"c","Which pentest phase is this?",["Reconnaissance","Scanning","Exploitation","Reporting"],1,"11","","Scanning.","A tester uses tools to find open ports and analyze network traffic."],
+[1,"c","Which ethical-hacking rule is broken?",["Keep findings confidential","Use scanning tools","Get a certificate","Write a report"],0,"20","","النتائج تُسلّم للشركة فقط.","An ethical hacker finds a flaw and posts it publicly before telling the company."],
+[1,"c","Which common mistake is this?",["Over-reliance on automation","Black-box testing","Reporting","Scoping"],0,"22","","الأتمتة وحدها ما تكفي.","A pentester delivers only the raw output of an automated scanner."],
+[6,"c","Which validation type is this?",["Whitelist","Blacklist"],1,"4","","تعداد الممنوع = Blacklist وغير فعال غالباً.","A site blocks the words DROP and SELECT in the input but allows everything else."],
+[6,"c","What is the problem?",["Nothing, JavaScript is enough","Attackers can bypass it, so server-side validation is required","It slows down the server","It blocks all users"],1,"8–10","","العميل يتحكم فيه المهاجم.","A site checks input only with JavaScript in the browser."],
+[6,"c","Which authentication type is this?",["1FA","2FA","3FA","2SV"],1,"31","","know + have = 2FA.","A login needs a password and then a code sent by SMS to the user’s phone."],
+[6,"c","Which attack is this?",["Brute force","Rainbow table (pre-computed dictionary)","Rubber hose","Phishing"],1,"45","","جداول hashes جاهزة.","An attacker compares a stolen hash database with a large table of pre-computed hashes of common passwords."],
+[6,"c","What is the risk?",["Denial of service for legitimate users","Session fixation","SQL injection","Password reuse"],0,"54","","الـlockout ممكن يُستخدم لقفل الحسابات.","After 5 failed attempts an account is locked, and an attacker locks every admin account on purpose."],
+[7,"c","Which flaw is this?",["Missing server-side authorization check","Weak password","Expired cookie","Weak TLS"],0,"37","","لازم السيرفر يتحقق من الصلاحية لكل طلب.","A student changes ?id=1001 to ?id=1002 in the URL and sees another student’s grades."],
+[7,"c","Which attack succeeds?",["Forceful browsing","SQL injection","Session fixation","Replay"],0,"29","","إخفاء القائمة ما يمنع الوصول للرابط.","The admin menu is hidden from normal users, but the admin URL is not protected by a permission check."],
+[7,"c","Which problem is this?",["TOCTOU","CSRF","XSS","Server rooting"],0,"34","","الصلاحية تغيرت والجلسة ما تحدثت.","A user’s role is changed from admin to normal user, but his old session still allows admin actions."],
+[7,"c","Which practice is this?",["Idle timeout","Absolute timeout","Limiting concurrency","Secure cookies"],0,"51","","عدم نشاط 15 دقيقة.","Users are logged out automatically after 15 minutes without activity."],
+[7,"c","Which attack does this prevent?",["Session fixation","SQL injection","DoS","Phishing"],0,"51","","Regenerate ID on login.","After login, the website issues a new session ID."],
+[7,"c","What is the weakness?",["Predictable session IDs","Missing HTTPS","Weak hash","Idle timeout"],0,"48","","الـIDs لازم تكون عشوائية.","Session IDs are 4 digits and increase by one for each new user."],
+[7,"c","What is the better practice?",["Use a standard, tested access-control library","Add more custom code","Skip authorization","Share admin accounts"],0,"36","","Minimize custom authorization code.","A developer builds a custom authorization module full of special cases."],
+[7,"c","Which practice is violated?",["Unique accounts","Failing closed","Separation of duties","Zero trust"],0,"36","","كل شخص له حسابه.","Two employees share one admin account to save licences."],
+[8,"c","What happens?",["The WHERE clause is always true, so rows are returned","A syntax error always occurs","The user is blocked","Nothing"],0,"12","","1=1 دايم صحيح و-- يعلّق الباقي.","A login query is built by concatenating the typed name into the SQL. An attacker types ' OR 1=1 --."],
+[8,"c","Why does this stop SQLi?",["Code and data are kept separate","It encrypts the data","It hides errors","It blocks all users"],0,"27–28","","البيانات ما تتفسّر كـcode.","The developer replaces string concatenation with a prepared statement using bind parameters."],
+[8,"c","Which fix limits the damage?",["Least-privilege, separate database accounts","One admin account for all","Show detailed errors","Disable logging"],0,"31–35","","أقل صلاحيات.","The web app connects to the database with an account that has full administrator rights."],
+[8,"c","Which defense helps?",["Show generic error messages","Show more details","Disable logging","Use an admin account"],0,"24","","تخفي هيكل الـDB.","An attacker sees detailed SQL errors that reveal table and column names."],
+[8,"c","Which type is this?",["Blind SQL injection","Blended threat","Stored XSS","CSRF"],0,"24","","يشتغل بدون أخطاء ظاهرة.","No errors appear, but the attacker asks yes/no questions and watches the page response."],
+[8,"c","Which CIA property is violated?",["Confidentiality","Integrity","Availability"],1,"14","","تعديل بيانات = Integrity.","An injected UPDATE changes every salary to 0."],
+[8,"c","Which CIA property is violated?",["Confidentiality","Integrity","Availability"],2,"14–15","","إيقاف الخدمة = Availability.","An injected statement shuts down the database server so nobody can use it."],
+[8,"c","Is it safe?",["No, it is still vulnerable","Yes, stored procedures are always safe"],0,"30","","EXECUTE مع concatenation ثغرة.","A stored procedure builds its query by concatenating input and then calls EXECUTE."],
+[9,"c","Which type is this?",["Persistent XSS","Reflected XSS","DOM-based XSS","CSRF"],0,"24–25","","مخزّن ويصيب كل زائر.","A comment containing a script is saved and executed for every visitor."],
+[9,"c","Which type is this?",["Persistent XSS","Reflected XSS","DOM-based XSS","CSRF"],2,"26","","الـclient-side script هو اللي ينفذ.","A page writes location.hash into the DOM with JavaScript, and the attacker crafts a URL."],
+[9,"c","Which defense is this?",["Shared secret","Checking Referer","Using POST","HttpOnly"],0,"37–38","","Token سري لكل طلب.","A bank form includes a hidden random token that the server checks for each request."],
+[9,"c","What does this prevent?",["JavaScript reading the cookie","Sending over HTTP","Cookie expiry","DNS lookups"],0,"31","","HttpOnly.","A session cookie is marked HttpOnly."],
+[9,"c","What does the SOP do?",["Allow","Prevent","No effect"],1,"8–9","","البورت مختلف = origin مختلف.","A page at https://shop.com:443 tries to read the DOM of a page at https://shop.com:8443."],
+[9,"c","Which attack is mitigated?",["XSS","SQL injection","CSRF","Rooting"],0,"28–30","","Encode output.","The server converts the less-than sign in user input to an HTML entity before showing it."],
+[9,"c","Is it enough against CSRF?",["No","Yes"],0,"36","","الـReferer ممكن يتجاوز أو يغيب.","The server only checks the Referer header."],
+[10,"c","Which software creates and runs the VMs?",["Hypervisor","Registry","Firewall","Compiler"],0,"23","","Hypervisor.","An admin runs several guest OSs on one physical server using VirtualBox."],
+[10,"c","Which measure is this?",["Application whitelisting","Patching","Restricting admin","Backups"],0,"7","","فقط المعتمد يشتغل.","A company allows only approved programs to run on its servers."],
+[10,"c","Which measure is this?",["Patching OS and applications","Whitelisting","Defense in depth","Backups"],0,"7","","تحديثات دورية.","A server receives monthly updates for the OS and third-party apps."],
+[10,"c","Where is Windows configuration centralized?",["Registry","Text files","Cron","Man pages"],0,"28","","Windows = Registry، وLinux = ملفات نصية.","A Linux admin edits text files to configure services, while a Windows admin uses a central store."],
+[10,"c","Which step is this?",["Security maintenance","System security planning","Security testing","None"],0,"19–20","","عملية مستمرة.","Logs are reviewed, backups are taken and the system is re-tested every month."],
+[10,"c","Which step is this?",["System security planning","Security maintenance","Security testing","None"],0,"9","","التخطيط أول خطوة.","The team lists the system’s purpose and security requirements before choosing software."],
+[10,"c","Which measure is this?",["Restrict admin privileges","Whitelisting","Patching","Backups"],0,"7","","فقط من يحتاج.","Only the accounts that really need admin rights have them."],
+[1,"p","Which activity uses tools that do not raise any security alarms?",["Active reconnaissance","Passive reconnaissance","Exploitation","Reporting"],1,"11","ميد 1447 ت2","الاستطلاع السلبي (Passive) ما يتلامس مباشرة مع الهدف فما ينتبه له أحد. الجواب تقريبي من عندي.","",true],
+[6,"p","The attack surface is all of your application code and functionality.",TF,0,"16","ميد 2021","صح: كل كود أو وظيفة ممكن المهاجم يتعامل معها تزيد الـattack surface."],
+[6,"p","Where is the best place to validate input regardless of performance?",["Before you store it","Before you use the data","Both of them together","None of the above"],2,"15","ميد 2021","الأفضل التحقق في الموضعين. الجواب تقريبي من عندي.","",true],
+[6,"p","Blacklist and whitelist validation are client-side checks that an attacker can bypass.",TF,0,"8–10","فاينل 1446 ت2","أي تحقق في جهة العميل يتجاوزه المهاجم، فلازم التحقق في السيرفر. الجواب تقريبي من عندي.","",true],
+[6,"p","Users forget passwords, so the site offers “remember me”. Which factor is this about?",["Something you know","Something you have","Something you are","Two-factor"],0,"28","فاينل 1446 ت2","الباسورد = something you know، وهو اللي يننسى. الجواب تقريبي من عندي.","",true],
+[7,"p","Reverse engineering can be used to extract hidden links in a web application.",TF,0,"29","كويز 1447 ت2","إخفاء الروابط ما يحمي؛ لازم تحقق صلاحيات في السيرفر. الجواب تقريبي من عندي.","",true],
+[7,"p","Resources in authorization are of two kinds: data and functionality.",TF,0,"15","كويز 2021","صح: الموارد إما بيانات أو وظائف. رقم السلايد تقريبي.","",true],
+[7,"p","In mandatory access control (MAC), who decides access?",["The system","The owner of the resource","The user","The administrator only"],0,"14","كويز 1447 ت2","MAC: النظام هو اللي يفرض القواعد، وDAC: المالك. الجواب تقريبي من عندي.","",true],
+[8,"p","The input ' OR 1=1 -- affects only the confidentiality of the data.",TF,1,"12","فاينل 2021","خطأ: الـSQLi ممكن تأثر على أكثر من عنصر من الـCIA."],
+[8,"p","Using separate accounts for separate roles is one of the best practices to secure databases.",TF,0,"31–35","فاينل 2021","صح: حسابات منفصلة وأقل صلاحيات تقلل الضرر."],
+[8,"p","Parameterized queries are secure and can always be used with dynamic SQL queries.",TF,0,"27–30","فاينل 2021","مفتاح الإجابة عندي يقول صح. الجواب غير مؤكد.","",true],
+[8,"p","The attacker will most likely launch a blind SQLi even if he gets access to detailed database errors.",TF,1,"24","فاينل 2021","لو الأخطاء التفصيلية ظاهرة ما يحتاج Blind SQLi."],
+[9,"p","Always using the Double-Submitted Cookies defense is one of the browser security best practices.",TF,1,"38","فاينل 2021","خطأ: هي إحدى الطرق وليست الوحيدة ولا تُستخدم دائماً."],
+[9,"p","A site that is completely protected from XSS is most likely still vulnerable to CSRF.",TF,0,"34","فاينل 2021","الـXSS والـCSRF ثغرتان مختلفتان، وحماية واحدة ما تكفي. مفتاح الإجابة عندي يقول صح.","",true],
+[9,"p","CSRF doesn’t require social engineering.",TF,1,"34","فاينل 2021","عادة يقنع المهاجم الضحية يفتح رابط أو صفحة. الجواب غير مؤكد.","",true],
+[9,"p","Which is the best defense against persistent XSS?",["HttpOnly cookies","Double-submitted cookies","Referer check","Using POST"],0,"31","فاينل 1446 ت2","حسب ورقة الطالبة: HttpOnly. الجواب غير مؤكد لأن الأفضل أصلاً Encode output.","",true],
+[9,"p","Which is the best defense against CSRF?",["Double-submitted cookies","Referer check","Using POST only","HTTPS only"],0,"37–38","فاينل 1446 ت2","Double-submitted cookies وShared secrets من الدفاعات الأساسية.","",true],
+[9,"p","A script on example.com requests https://api.another-site.com/data. What does the SOP do?",["Allow","Prevent","No effect"],2,"12–13","فاينل 1446 ت2","حسب ورقة الطالبة: No effect. الجواب غير مؤكد.","",true],
+[9,"p","A hidden request makes a trusted site store harmful content in its reviews section, which runs when others view it. Which type?",["Persistent XSS","CSRF","Reflected XSS","DOM-based XSS"],0,"24–25","فاينل 1446 ت2","المحتوى يُخزَّن في الموقع ويُنفَّذ لكل زائر. الجواب تقريبي من عندي.","",true],
+[9,"p","An attacker tweets a script that runs for everyone who views the tweet. Which XSS type?",["Persistent","Reflected","DOM-based","CSRF"],0,"24","كويز 2021","محفوظ في الموقع ويصيب كل من يشاهده = Persistent."],
+[10,"p","Windows patch management should be ____.",["Configured","Done only manually","Not required","Done using the registry"],0,"27","فاينل 1446 ت2","التحديثات في ويندوز لازم تُضبط. الجواب تقريبي من عندي.","",true],
+[10,"p","Linux patch management is typically done using ____.",["Package managers such as Red Hat tools","The Registry","Active Directory","BIOS"],0,"27","فاينل 1446 ت2","حسب ورقة الطالبة: Red Hat. الجواب تقريبي.","",true],
+[10,"p","Specialized programs designed to ensure security requirements are met belong to which hardening step?",["Test the security of the base OS","Remove unnecessary services","Configure resource controls","Install setup and patch"],0,"11–17","فاينل 1446 ت2","أدوات فحص الأمان = اختبار أمان الـOS الأساسي."],
+[10,"p","Making sure the system is kept up to date belongs to which hardening step?",["Install setup and patch","Test the base OS","Configure users","Remove services"],0,"11–17","فاينل 1446 ت2","التحديث = install and patch."],
+[10,"p","Defining allowed permissions for both resources and data belongs to which hardening step?",["Configure resource controls","Install setup and patch","Test the base OS","Remove services"],0,"11–17","فاينل 1446 ت2","الصلاحيات على الموارد = resource controls."],
+[10,"p","Regularly updating operating systems to fix vulnerabilities is which top measure?",["Patch operating systems","Whitelist applications","Restrict admin","Defense in depth"],0,"7","فاينل 1446 ت2","الورقة حطّت إجابة مختلفة، فالجواب غير مؤكد.","",true],
+[10,"p","Applications can be vulnerable from the OS layer if the OS is not secured.",TF,0,"3","فاينل 2021","صح: أمان التطبيق يعتمد على أمان النظام تحته."],
+[10,"p","Which step guides the selection of appropriate software, user configuration and access control settings?",["System security planning","Security maintenance","Security testing","None"],0,"9","فاينل 2021","التخطيط يحدد البرامج والإعدادات المطلوبة."],
+[10,"p","The “NSA Security Configuration Guides” include security checklists that can be used in ____.",["System security planning","Security maintenance","Security testing","None"],2,"15–17","فاينل 2021","مفتاح الإجابة عندي يقول Security testing. الجواب غير مؤكد.","",true],
+[1,"m","Black-box testing means the tester has full knowledge of the system.",TF,1,"18","","خطأ: الـBlack-box بدون أي معرفة بالنظام، والكاملة هي White-box."],
+[1,"m","White-box testing gives the tester full knowledge of the system.",TF,0,"18","","صح: المختبِر عنده الكود والتصميم والحسابات."],
+[1,"m","Ethical hackers must get permission before testing a system.",TF,0,"20","","صح: الفرق بينه وبين المخترق الخبيث هو الإذن."],
+[1,"m","A penetration test guarantees that the application can never be attacked successfully.",TF,1,"10","","خطأ: الـpentest يكشف الثغرات الموجودة وقت الاختبار ولا يضمن شيء مستقبلاً."],
+[1,"m","SQL injection and XSS are both examples of ____ attacks.",["Injection","Physical","Network sniffing","Hardware"],0,"26–27","","كلاهما يدخّل المهاجم كود أو بيانات يفسّرها النظام كأنها أوامر."],
+[1,"m","A login page shows different messages for a wrong username and a wrong password. This enables ____.",["User enumeration","Session fixation","Privilege escalation","Clickjacking"],0,"28","","اختلاف الرسالة يكشف للمهاجم أي اسم مستخدم موجود فعلاً."],
+[1,"m","Reporting is the last phase of a penetration test.",TF,0,"11","","صح: بعد الـExploitation يُكتب تقرير بالنتائج والتوصيات."],
+[6,"m","Whitelist validation lists what is allowed and rejects everything else.",TF,0,"3","","صح: الـWhitelist تحدد المسموح فقط، عكس الـBlacklist."],
+[6,"m","Validation performed only on the client side is enough to protect the application.",TF,1,"8–10","","خطأ: المهاجم يتجاوز الـclient، فلازم التحقق في السيرفر."],
+[6,"m","A login that needs a password and a security question is two-factor authentication (2FA).",TF,1,"31","","خطأ: الاثنين من نفس الفئة (something you know) فهي 2SV."],
+[6,"m","Basic access authentication sends credentials encoded in Base64, which is not encryption.",TF,0,"34","","صح: الـBase64 ترميز ويتفك بسهولة."],
+[6,"m","Account lockout should always be applied to administrator accounts.",TF,1,"54","","خطأ: ممكن المهاجم يقفل حسابات الـadmin عمداً (DoS)."],
+[6,"m","Passwords should be stored hashed rather than in plaintext.",TF,0,"42","","صح: الـhash يحمي كلمات المرور لو انسرقت القاعدة."],
+[6,"m","Which of the following is “something you have”?",["Smart card","PIN","Fingerprint","Security question"],0,"29","","البطاقة شيء تملكه؛ PIN وسؤال الأمان تعرفهم؛ البصمة شيء أنت."],
+[6,"m","SSO allows a user to log in once and access multiple systems.",TF,0,"35","","صح، لكن عيبه Single point of failure."],
+[7,"m","Authorization decides what an authenticated user is allowed to do.",TF,0,"3–4","","صح: الـAuthentication = من أنت، والـAuthorization = وش مسموح لك."],
+[7,"m","Hiding a link in the page is enough to protect the resource behind it.",TF,1,"29","","خطأ: يقدر المهاجم يكتب الرابط مباشرة (Forceful browsing)."],
+[7,"m","Client-side authorization checks are the last line of defense.",TF,1,"31–32","","خطأ: خط الدفاع الأخير هو التحقق في السيرفر قبل منح الوصول."],
+[7,"m","A new session ID should be generated after the user logs in.",TF,0,"51","","صح: يمنع Session fixation."],
+[7,"m","Session IDs can be predictable as long as they are long enough.",TF,1,"48","","خطأ: لازم تكون عشوائية غير قابلة للتخمين."],
+[7,"m","Which 3x3 check makes the final decision on access?",["Before loading the interface","Before requests are submitted","Before final access is granted (server-side)","After logout"],2,"31–32","","السيرفر هو اللي يقرر، والـclient للأداء فقط."],
+[7,"m","Failing closed means access is denied when an error occurs.",TF,0,"36","","صح: عند الخطأ نرفض بدل ما نسمح."],
+[7,"m","In an ACL, each resource lists which subjects can access it and how.",TF,0,"12","","صح: الـACL قائمة صلاحيات مرتبطة بالمورد."],
+[8,"m","SQL injection occurs when user input is treated as part of the SQL command.",TF,0,"25","","صح: هذا هو السبب الجذري للثغرة."],
+[8,"m","Manually escaping special characters is more secure than using prepared statements.",TF,1,"27–28","","خطأ: الـprepared statements أقوى لأنها تفصل الكود عن البيانات."],
+[8,"m","A SQL injection that reads a table of credit cards violates confidentiality.",TF,0,"15","","صح: قراءة البيانات = Confidentiality."],
+[8,"m","Blind SQL injection requires the application to display detailed error messages.",TF,1,"24","","خطأ: الـBlind تشتغل بدون أخطاء ظاهرة."],
+[8,"m","Which input is a classic payload to bypass a login query?",["' OR 1=1 --","DROP SESSION","ALTER LOGIN OFF","SELECT 1;"],0,"12","","الشرط 1=1 دايم صحيح، والـ-- يعلّق الباقي."],
+[8,"m","Database accounts used by web applications should have only the permissions they need.",TF,0,"31–35","","صح: أقل صلاحيات تقلل ضرر الاختراق."],
+[8,"m","A stored procedure is always safe even if it concatenates user input into the query.",TF,1,"30","","خطأ: لازم parameterized queries داخل الـstored procedure."],
+[9,"m","The same-origin policy compares protocol, host and port.",TF,0,"8","","صح: لو اختلف واحد منهم يصير origin مختلف."],
+[9,"m","Reflected XSS stores the malicious script on the server.",TF,1,"21–22","","خطأ: الـReflected يرجع مع الطلب مباشرة، والمخزّن هو Persistent."],
+[9,"m","Encoding output is the primary defense against XSS.",TF,0,"28–30","","صح: يحوّل الرموز الخاصة لتظهر نص عادي."],
+[9,"m","CSRF can succeed only when the victim has an active session with the target site.",TF,0,"34","","صح: الطلب المزوّر يستخدم جلسة الضحية المفتوحة."],
+[9,"m","A CSRF token should be predictable so the server can verify it.",TF,1,"37–38","","خطأ: لازم يكون عشوائي وسري."],
+[9,"m","DOM-based XSS is executed by client-side code.",TF,0,"26","","صح: السكربت في المتصفح هو اللي يضيف الكود للـDOM."],
+[9,"m","Which attack makes a server trust a forged request coming from the victim’s browser?",["CSRF","Reflected XSS","SQL injection","Session replay"],0,"33","","الـCSRF: السيرفر يثق بالعميل."],
+[9,"m","The SOP prevents a script from one origin from reading data of another origin.",TF,0,"8","","صح: هذا الهدف الأساسي من الـSOP."],
+[10,"m","OS hardening is a one-time task.",TF,1,"19–20","","خطأ: تحتاج صيانة ومتابعة مستمرة."],
+[10,"m","Default OS configurations favour ease of use over security.",TF,0,"10","","صح: لهذا نحتاج hardening بعد التثبيت."],
+[10,"m","Unused services should be removed to reduce the attack surface.",TF,0,"11","","صح: كل خدمة زيادة ثغرة محتملة."],
+[10,"m","A hypervisor can monitor the guest operating systems.",TF,0,"23","","صح: يقدر يراقب ويتحكم بالـguests."],
+[10,"m","Guest OS images and snapshots must also be protected.",TF,0,"24","","صح: المهاجم ممكن يستهدفها."],
+[10,"m","Which operating system stores most configuration in text files?",["Linux","Windows"],0,"28","","Linux = ملفات نصية، وWindows = Registry."],
+[10,"m","Defense in depth relies on a single strong security layer.",TF,1,"7","","خطأ: طبقات متعددة لو فشلت وحدة تحمي الباقي."],
+[10,"m","Patches should be applied to both the OS and third-party applications.",TF,0,"7","","صح: كلاهما من الإجراءات الأساسية."]
+];
+const SEC={p:"Past exams · اختبارات سابقة",m:"Extra questions · أسئلة من عندي خارج التجميعات",c:"Case study · كيس ستدي"};
+const $=s=>document.querySelector(s),E=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+let S=null;try{S=JSON.parse(localStorage.getItem("it371")||"null")}catch(e){}
+if(!S){try{S=JSON.parse(window.name||"null")}catch(e){}}if(!S||typeof S!="object")S={};
+const sv=()=>{const j=JSON.stringify(S);try{localStorage.setItem("it371",j)}catch(e){}try{window.name=j}catch(e){}};
+let ids=[],A=S,i0=0,cur=1,sec="p",M={};
+const of=k=>Q.map((q,i)=>i).filter(i=>Q[i][0]==k);
+function col(k){const e=$("#lecV");e.className=e.className.replace(/\bc\d+\b/g,"").trim()+(k?" c"+k:"")}
+function view(v){$("#mapV").classList.toggle("hide",v!="map");$("#lecV").classList.toggle("hide",v!="lec")}
+function map(){view("map");$("#stops").innerHTML=Object.keys(L).map(k=>{const a=of(k),d=a.filter(i=>S[i]!=null).length,c=a.filter(i=>S[i]===Q[i][4]).length;return `<button class="stop c${k}${d==a.length?" done":""}" onclick="lec(${k})"><em class="dot">&lt;${k}/&gt;</em><div><b>${L[k][0]}</b><span>Lecture ${k}</span><small>${d}/${a.length} answered · ${c} correct</small></div><i style="width:${d/a.length*100}%"></i></button>`}).join("")+`<button class="stop" onclick="mix()"><b>🎓 Mix</b><span>20 random questions · محاكاة اختبار</span></button>`}
+function lec(k,s){cur=k;sec=s||sec;A=S;ids=of(k).filter(i=>Q[i][1]==sec);i0=Math.max(0,ids.findIndex(x=>S[x]==null));view("lec");col(k);$("#ttl").textContent="Lecture "+k+" · "+L[k][0];$("#tabs").innerHTML=Object.keys(SEC).map(s=>`<button class="btn ${s==sec?"on":""}" onclick="lec(${k},'${s}')">${SEC[s]}</button>`).join("");show()}
+function mix(){A=M={};ids=Q.map((q,i)=>i).sort(()=>Math.random()-.5).slice(0,20);i0=0;view("lec");col(0);$("#ttl").textContent="🎓 Mix";$("#tabs").innerHTML="";show()}
+function go(j){i0=j;show()}
+function pick(j){const id=ids[i0];if(A[id]!=null)return;A[id]=j;if(A===S)sv();show()}
+function show(){const id=ids[i0],q=Q[id],a=A[id],ok=x=>A[x]===Q[x][4];
+$("#sc").textContent=ids.filter(x=>A[x]!=null).length==ids.length?ids.filter(ok).length+"/"+ids.length+" ✓":"";
+$("#nums").innerHTML=ids.map((x,j)=>`<button class="n ${j==i0?"on":""} ${A[x]==null?"":ok(x)?"ok":"no"}" onclick="go(${j})">${j+1}</button>`).join("");
+$("#card").innerHTML=`<div class="tags"><span class="tag">Lecture ${q[0]} – Slide ${q[5]}</span>${q[6]?`<span class="tag">${q[6]}</span>`:""}${q[9]?`<span class="tag" style="color:var(--no)">⚠️ غير متأكد من الجواب</span>`:""}</div>`+(q[8]?`<p class="ctx">${E(q[8])}</p>`:"")+`<p><b>${E(q[2])}</b></p>`+q[3].map((o,j)=>`<button class="opt ${a==null?"":j==q[4]?"ok":j==a?"no":""}" onclick="pick(${j})">${"ABCD"[j]}. ${E(o)}${a===j?" ← إجابتك":""}</button>`).join("")+(a==null?"":`<div class="exp" dir="rtl" lang="ar">${a==q[4]?"✅ صح. ":"❌ غلط. "}${q[7]}</div>`)+(a!=null&&i0<ids.length-1?`<p><button class="btn" onclick="go(${i0+1})">Next →</button></p>`:"")}
+map();
+</script>
+</body>
+</html>
